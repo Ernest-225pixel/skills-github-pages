@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ernesta & Co  | Premium Ghanaian Clothing & Accessories</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <p>✨ Free delivery within Accra & Kumasi for orders above GH₵ 800! ✨</p>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="navLogo">
+                <span class="logo-accent">A</span>saasi
+            </a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#" class="nav-link active" data-category="all">Home</a>
+                <a href="#shop" class="nav-link" data-category="suits">Suits</a>
+                <a href="#shop" class="nav-link" data-category="trousers">Trousers</a>
+                <a href="#shop" class="nav-link" data-category="tshirts">T-Shirts</a>
+                <a href="#shop" class="nav-link" data-category="boxers">Boxers</a>
+                <a href="#shop" class="nav-link" data-category="watches">Watches</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-bar-container">
+                    <input type="text" id="searchProducts" placeholder="Search apparel, watches...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <button class="nav-icon-btn" id="cartToggleBtn" aria-label="Open Shopping Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadgeCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Mobile Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-nav-header">
+            <span class="nav-logo"><span class="logo-accent">A</span>saasi</span>
+            <button class="close-btn" id="mobileNavCloseBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="#" class="mobile-nav-link active" data-category="all">Home</a>
+            <a href="#shop" class="mobile-nav-link" data-category="suits">Suits</a>
+            <a href="#shop" class="mobile-nav-link" data-category="trousers">Trousers</a>
+            <a href="#shop" class="mobile-nav-link" data-category="tshirts">T-Shirts</a>
+            <a href="#shop" class="mobile-nav-link" data-category="boxers">Boxers</a>
+            <a href="#shop" class="mobile-nav-link" data-category="watches">Watches</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg-wrapper">
+            <img src="assets/hero_banner.png" alt="Ernesta & Co Banner" class="hero-bg-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <span class="hero-subtitle">Crafted in Ghana, Styled for the World</span>
+            <h1 class="hero-title">Experience the Peak of Modern African Style</h1>
+            <p class="hero-description">Discover curated suits, premium tailored trousers, organic cotton essentials, and luxury chronographs designed for the modern trendsetter.</p>
+            <div class="hero-actions">
+                <a href="#shop" class="btn btn-primary" id="heroShopBtn">Shop the Collection</a>
+                <a href="#about" class="btn btn-secondary">Our Heritage</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop / Main Content Section -->
+    <main class="shop-container" id="shop">
+        <div class="section-header">
+            <h2 class="section-title">The Ernesta & Co </h2>
+            <div class="gold-divider"></div>
+            <p class="section-subtitle">Exquisite design meets exceptional quality. Filter by category to begin.</p>
+        </div>
+
+        <!-- Filter Navigation -->
+        <div class="filter-controls-container">
+            <div class="filter-tabs" id="filterTabs">
+                <button class="filter-tab active" data-filter="all">All Items</button>
+                <button class="filter-tab" data-filter="suits">Suits</button>
+                <button class="filter-tab" data-filter="trousers">Trousers</button>
+                <button class="filter-tab" data-filter="tshirts">T-Shirts</button>
+                <button class="filter-tab" data-filter="boxers">Boxers</button>
+                <button class="filter-tab" data-filter="watches">Watches</button>
+            </div>
+            
+            <div class="results-info">
+                Showing <span id="itemCountDisplay">0</span> product(s)
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Dynamically populated by JS -->
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading the finest selection...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Our Values / Heritage Section -->
+    <section class="heritage-section" id="about">
+        <div class="heritage-container">
+            <div class="heritage-content">
+                <span class="heritage-label">Our Philosophy</span>
+                <h3>Preserving Craftsmanship, Embracing Modernity</h3>
+                <p>At Ernesta & Co, we believe clothing is a narrative of identity. Named after "Ernesta & Co" (Earth in Twi), we root our garments in the rich textures of Ghanaian heritage while refining them with sleek, modern global silhouettes.</p>
+                
+                <div class="heritage-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div>
+                            <h4>Ethically Crafted</h4>
+                            <p>Hand-tailored and sourced in local workshops across Accra and Kumasi.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-gem"></i></div>
+                        <div>
+                            <h4>Premium Standards</h4>
+                            <p>Only the finest Egyptian cotton, linen blends, and solid chronograph mechanics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="heritage-image-wrapper">
+                <img src="assets/premium_suit.png" alt="Tailored suit detail" class="heritage-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <button class="close-btn" id="cartCloseBtn" aria-label="Close Shopping Cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items Area -->
+        <div class="cart-body" id="cartBody">
+            <!-- Dynamically populated or empty state -->
+            <div class="cart-empty-state">
+                <i class="fas fa-shopping-bag empty-bag-icon"></i>
+                <p>Your shopping bag is currently empty.</p>
+                <button class="btn btn-primary close-cart-cta-btn" id="continueShoppingBtn">Start Shopping</button>
+            </div>
+        </div>
+
+        <!-- Cart Footer / Summary -->
+        <div class="cart-footer" id="cartFooter">
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span class="summary-value" id="cartSubtotal">GH₵ 0.00</span>
+            </div>
+            <p class="shipping-info">Delivery fee calculated at checkout.</p>
+            <button class="btn btn-primary btn-block checkout-btn" id="proceedToCheckoutBtn">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quickViewOverlay">
+        <div class="modal-content quick-view-modal">
+            <button class="modal-close-btn" id="quickViewCloseBtn" aria-label="Close Quick View">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="quick-view-grid" id="quickViewGrid">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal (Multi-step checkout wizard) -->
+    <div class="modal-overlay" id="checkoutOverlay">
+        <div class="modal-content checkout-modal">
+            <button class="modal-close-btn" id="checkoutCloseBtn" aria-label="Close Checkout">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="checkout-header">
+                <h2>Secure Checkout</h2>
+                <!-- Checkout Steps Indicator -->
+                <div class="checkout-steps">
+                    <div class="step-indicator active" id="step1Indicator">1. Delivery</div>
+                    <div class="step-line" id="line1"></div>
+                    <div class="step-indicator" id="step2Indicator">2. Payment</div>
+                    <div class="step-line" id="line2"></div>
+                    <div class="step-indicator" id="step3Indicator">3. Process</div>
+                </div>
+            </div>
+
+            <!-- STEP 1: Delivery Information Form -->
+            <div class="checkout-step-panel active" id="checkoutStep1">
+                <form id="deliveryForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" placeholder="Kofi Mensah" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Ghana Phone Number *</label>
+                            <div class="phone-input-wrapper">
+                                <span class="phone-prefix">+233</span>
+                                <input type="tel" id="phoneNumber" placeholder="201234567" required pattern="^[0-9]{9}$" title="Please enter 9 digits phone number (omit leading 0)">
+                            </div>
+                            <small class="input-hint">For Mobile Money prompt & delivery calls.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailAddress">Email Address *</label>
+                        <input type="email" id="emailAddress" placeholder="kofi.mensah@gmail.com" required>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="deliveryRegion">Region *</label>
+                            <select id="deliveryRegion" required>
+                                <option value="" disabled selected>Select Region</option>
+                                <option value="greater-accra">Greater Accra (GH₵ 30.00)</option>
+                                <option value="ashanti">Ashanti (GH₵ 40.00)</option>
+                                <option value="western">Western (GH₵ 50.00)</option>
+                                <option value="eastern">Eastern (GH₵ 45.00)</option>
+                                <option value="central">Central (GH₵ 45.00)</option>
+                                <option value="northern">Northern (GH₵ 60.00)</option>
+                                <option value="volta">Volta (GH₵ 50.00)</option>
+                                <option value="other">Other Regions (GH₵ 70.00)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryCity">City / Suburb *</label>
+                            <input type="text" id="deliveryCity" placeholder="East Legon, Osu, Adum" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="streetAddress">Street Address / Digital Address (GhanaPost GPS) *</label>
+                        <input type="text" id="streetAddress" placeholder="12 Anumsa Street, GA-123-4567" required>
+                    </div>
+
+                    <div class="checkout-footer-actions">
+                        <div class="checkout-summary-compact">
+                            <span>Total (incl. shipping): </span>
+                            <strong id="step1TotalDisplay">GH₵ 0.00</strong>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Continue to Payment</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- STEP 2: Payment Form (MoMo / Card selector) -->
+            <div class="checkout-step-panel" id="checkoutStep2">
+                <div class="payment-tabs">
+                    <button class="payment-tab active" id="momoTabBtn">
+                        <i class="fas fa-mobile-alt"></i> Mobile Money (MoMo)
+                    </button>
+                    <button class="payment-tab" id="cardTabBtn">
+                        <i class="far fa-credit-card"></i> Debit/Credit Card
+                    </button>
+                </div>
+
+                <!-- MoMo Content -->
+                <div class="payment-content active" id="momoPaymentContent">
+                    <p class="payment-intro">Enter your Mobile Money details below. You will receive an instant payment prompt on your phone.</p>
+                    
+                    <div class="momo-network-selector">
+                        <label class="momo-network-card">
+                            <input type="radio" name="momoNetwork" value="mtn" checked>
+                            <div class="momo-card-inner mtn">
+                                <span class="momo-dot"></span>
+                                <strong>MTN MoMo</strong>
+                            </div>
+                        </label>
+                        <label class="momo-network-card">
+                            <input type="radio" name="momoNetwork" value="telecel">
+                            <div class="momo-card-inner telecel">
+                                <span class="momo-dot"></span>
+                                <strong>Telecel Cash</strong>
+                            </div>
+                        </label>
+                        <label class="momo-network-card">
+                            <input type="radio" name="momoNetwork" value="at">
+                            <div class="momo-card-inner at">
+                                <span class="momo-dot"></span>
+                                <strong>AT Money</strong>
+                            </div>
+                        </label>
+                    </div>
+
+                    <form id="momoPaymentForm">
+                        <div class="form-group">
+                            <label for="momoNumber">MoMo Wallet Phone Number *</label>
+                            <div class="phone-input-wrapper">
+                                <span class="phone-prefix">+233</span>
+                                <input type="tel" id="momoNumber" placeholder="241234567" required pattern="^[0-9]{9}$" title="Please enter 9 digits MoMo number (omit leading 0)">
+                            </div>
+                            <small class="input-hint">Ensure this wallet has sufficient funds for your order.</small>
+                        </div>
+                        
+                        <div class="checkout-footer-actions">
+                            <button type="button" class="btn btn-secondary back-to-step1-btn">Back</button>
+                            <button type="submit" class="btn btn-primary" id="momoSubmitBtn">Pay GH₵ <span id="momoPayBtnAmount">0.00</span></button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Card Content -->
+                <div class="payment-content" id="cardPaymentContent">
+                    <p class="payment-intro">Enter your credit/debit card information. Powered by Secure Pay Ghana.</p>
+                    
+                    <form id="cardPaymentForm">
+                        <div class="form-group">
+                            <label for="cardName">Name on Card *</label>
+                            <input type="text" id="cardName" placeholder="Kofi Mensah">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number *</label>
+                            <div class="card-input-wrapper">
+                                <input type="text" id="cardNumber" placeholder="4000 1234 5678 9010" pattern="^[0-9\s]{16,19}$">
+                                <i class="far fa-credit-card input-card-icon"></i>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="cardExpiry">Expiration Date *</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardCvv">CVV *</label>
+                                <input type="password" id="cardCvv" placeholder="***" maxlength="3">
+                            </div>
+                        </div>
+                        
+                        <div class="checkout-footer-actions">
+                            <button type="button" class="btn btn-secondary back-to-step1-btn">Back</button>
+                            <button type="submit" class="btn btn-primary" id="cardSubmitBtn">Pay GH₵ <span id="cardPayBtnAmount">0.00</span></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- STEP 3: Simulated Payment Processing -->
+            <div class="checkout-step-panel" id="checkoutStep3">
+                <div class="processing-container">
+                    <div class="payment-simulation-box" id="simulationBox">
+                        <!-- Content will change according to selection (MoMo vs Card) -->
+                        <div class="spinner large-spinner"></div>
+                        <h3 id="processingHeadline">Processing Order...</h3>
+                        <p id="processingInstruction">Connecting with your payment provider. Do not close this window.</p>
+                        
+                        <!-- MoMo simulation visual cue -->
+                        <div class="momo-prompt-simulator" id="momoPromptSimulator">
+                            <div class="momo-phone-screen">
+                                <div class="momo-screen-header">
+                                    <span class="momo-network-label" id="momoScreenNetwork">MTN MoMo</span>
+                                </div>
+                                <div class="momo-screen-content">
+                                    <p class="momo-screen-text">Authorize payment of <strong id="momoScreenAmount">GH₵ 0.00</strong> to <strong>Asaasi Apparel</strong>?</p>
+                                    <div class="momo-pin-dots">
+                                        <span class="pin-dot"></span>
+                                        <span class="pin-dot"></span>
+                                        <span class="pin-dot"></span>
+                                        <span class="pin-dot"></span>
+                                    </div>
+                                    <p class="momo-screen-status">Simulating user entering PIN...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Success Screen -->
+            <div class="checkout-step-panel" id="checkoutStep4">
+                <div class="success-container">
+                    <div class="success-icon-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3>Medase! Order Confirmed</h3>
+                    <p class="success-subtext">Thank you for shopping with Ernesta & Co. Your order has been placed successfully.</p>
+                    <div class="receipt-box">
+                        <div class="receipt-row">
+                            <span>Order Number:</span>
+                            <strong id="receiptOrderId">#AP-89104</strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Payment Method:</span>
+                            <span id="receiptPaymentMethod">MTN Mobile Money</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Delivery Address:</span>
+                            <span id="receiptDeliveryAddress" class="align-right">Accra, Greater Accra</span>
+                        </div>
+                        <div class="receipt-divider"></div>
+                        <div class="receipt-row receipt-total">
+                            <span>Total Paid:</span>
+                            <strong id="receiptTotalAmount">GH₵ 0.00</strong>
+                        </div>
+                    </div>
+
+                    <p class="delivery-time-estimate"><i class="fas fa-truck-fast"></i> Est. delivery time: <strong id="receiptDeliveryTime">1 - 2 business days</strong></p>
+                    
+                    <button class="btn btn-primary btn-block" id="successCloseBtn">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="#" class="footer-logo"><span class="logo-accent">A</span>saasi</a>
+                <p>Bridging traditional Ghanaian craftsmanship and heritage with modern global silhouettes. Crafted in Accra, styled for the world.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Shop Categories</h4>
+                <ul>
+                    <li><a href="#shop" class="footer-cat-link" data-category="suits">Suits & Blazers</a></li>
+                    <li><a href="#shop" class="footer-cat-link" data-category="trousers">Chinos & Trousers</a></li>
+                    <li><a href="#shop" class="footer-cat-link" data-category="tshirts">Premium T-Shirts</a></li>
+                    <li><a href="#shop" class="footer-cat-link" data-category="boxers">Bamboo Cotton Boxers</a></li>
+                    <li><a href="#shop" class="footer-cat-link" data-category="watches">Heritage Chronographs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-info">
+                <h4>Store Location & Support</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 14 Cantonments Road, Osu, Accra, Ghana</li>
+                    <li><i class="fas fa-phone-alt"></i> +233 532012908 / +233 205171272</li>
+                    <li><i class="fas fa-envelope"></i> support@asaasiapparel.com</li>
+                    <li><i class="fas fa-clock"></i> Mon - Sat: 9:00 AM - 7:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Asaasi Apparel. All Rights Reserved. Built with ❤️ in Ghana.</p>
+            <div class="payment-badges">
+                <i class="fab fa-cc-visa" title="Visa"></i>
+                <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                <span class="momo-badge">MTN MoMo</span>
+                <span class="momo-badge">Telecel Cash</span>
+                <span class="momo-badge">AT Money</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
